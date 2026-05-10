@@ -1,45 +1,153 @@
 *{
-    margin: 0%;
-    padding: 0%;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
-body{
-    
-    height: 100vh;
-    width: 100%;
-    background: linear-gradient(to bottom, rgb(4, 4, 4) 40%, rgb(10, 8, 47));
-    color: white;
-}
-.container{
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    gap: 20px;
-}
-.container h1{
-    
-    font-size: 5rem;
-    letter-spacing: 100px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: rgb(251, 251, 251);
-    
 
-}
-.logo img{
-    width: 480px;
-    
-}
-.button{
+body{
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to bottom,
+    rgb(4, 4, 4) 40%,
+    rgb(10, 8, 47));
+
     display: flex;
-    gap: 20px;
     justify-content: center;
     align-items: center;
-    padding: 20px 195px;
-    background-color: rgb(6, 32, 32);
-    color: rgb(255, 255, 255);
-    border: none;
-    border-radius: 8px;
+
+    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+.container{
+    width: 100%;
+    max-width: 1200px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+    padding: 20px;
+    text-align: center;
+}
+
+.container h1{
+
+    font-size: clamp(2rem, 8vw, 5rem);
+
+    letter-spacing: clamp(5px, 2vw, 20px);
+
+    text-shadow: 0 0 20px cyan;
+}
+
+.logo img{
+    width: min(80vw, 450px);
+    height: auto;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+.button{
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    width: fit-content;
+
+    padding: 16px 40px;
+
+    border: 2px solid cyan;
+    border-radius: 50px;
+
+    background: rgba(0,255,255,0.08);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    flex-wrap: wrap;
+}
+
+.button img{
+    width: 28px;
+}
+
+.button p{
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: bold;
+}
+
+.button:hover{
+    background: cyan;
+    color: black;
+
+    transform: scale(1.05);
+
+    box-shadow: 0 0 25px cyan;
+}
+
+@keyframes float{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-15px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+/* ---------- Tablet ---------- */
+
+@media(max-width:768px){
+
+    .container{
+        gap: 25px;
+    }
+
+    .logo img{
+        width: 300px;
+    }
+
+    .button{
+        padding: 14px 30px;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:480px){
+
+    .container{
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .logo img{
+        width: 220px;
+    }
+
+    .button{
+        width: 90%;
+        padding: 14px 20px;
+    }
+
+    .button img{
+        width: 24px;
+    }
+
+    .button p{
+        font-size: 14px;
+    }
 }
